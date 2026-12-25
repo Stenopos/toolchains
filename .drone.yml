@@ -1,0 +1,129 @@
+kind: pipeline
+type: docker
+name: toolchains
+
+# The toolchain channel manifests (design ADR-0066 §4.4; the format is the
+# repository's FORMAT.md): main.toml and release.toml, each signed
+# (namespace stenopos-toolchain) by the registry's `stenopos` publisher key.
+# Syntagma's CI writes them. Every push is checked with `tagma toolchain
+# verify`, tagma built from the Syntagma commit pinned in syntagma.lock.
+# Daily (the Drone cron job `resign`) CI re-signs each manifest with a
+# higher counter and a 7-day expiry and commits it to the development server
+# ([CI SKIP]: no rebuild). main is published to GitHub, where tagma reads it.
+
+trigger:
+  event:
+    - push
+    - pull_request
+    - cron
+
+image_pull_secrets:
+  - dockerconfig
+
+steps:
+  - name: checks
+    image: ${DRONE_GIT_HTTP_URL:8:18}/stenopos/ci:latest
+    environment:
+      GITHUB_TOKEN:
+        from_secret: github_token
+    commands:
+      - stenopos-checks
+      - stenopos-fetch-seed syntagma.lock .seed
+      # What is published names no internal server or LAN address.
+      - if git grep -n -I -i -E 'tux[s]mash|192[.]168[.]'; then echo "internal names in tracked files"; exit 1; fi
+
+  - name: tagma
+    image: rust:1.80
+    commands:
+      - |
+        set -eu
+        mkdir -p .ci
+        pin="$(awk '$1=="commit"{print $2}' syntagma.lock)"
+        git clone -q $${DRONE_GIT_HTTP_URL%/*}/Syntagma.git .ci/Syntagma
+        git -C .ci/Syntagma checkout -q "$pin"
+        bash .ci/Syntagma/scripts/ci-llvm.sh
+        seed="$PWD/.seed"
+        if [ -f .ci/Syntagma/ci/seed/stenopos-bootstrap-seed-x86_64 ]; then seed="$PWD/.ci/Syntagma/ci/seed/stenopos-bootstrap-seed-x86_64"; fi
+        chmod +x "$seed"
+        git clone -q $${DRONE_GIT_HTTP_URL%/*}/std.git .ci/std
+        git -C .ci/std checkout -q "$(awk '$1=="commit"{print $2}' .ci/Syntagma/std.lock)"
+        STENOPOS_STD="$PWD/.ci/std" bash .ci/Syntagma/scripts/build-tagma.sh "$seed" .ci/tagma
+    depends_on:
+      - checks
+
+  - name: verify
+    image: rust:1.80
+    commands:
+      - |
+        set -eu
+        export STENOPOS_CACHE="$PWD/.ci/cache"
+        if [ -f main.toml ] || [ -f release.toml ]; then
+          .ci/tagma toolchain verify .
+        else
+          echo "no manifests yet"
+        fi
+    depends_on:
+      - tagma
+    when:
+      event:
+        - push
+        - pull_request
+
+  - name: resign
+    image: rust:1.80
+    environment:
+      PUBLISHER_KEY:
+        from_secret: registry_publisher_key
+      GITEA_TOKEN:
+        from_secret: gitea_token
+    commands:
+      - |
+        set -eu
+        if [ ! -f main.toml ] && [ ! -f release.toml ]; then
+          echo "no manifests yet"
+          exit 0
+        fi
+        if [ -z "$${PUBLISHER_KEY:-}" ] || [ -z "$${GITEA_TOKEN:-}" ]; then
+          echo "FATAL: the Drone secrets registry_publisher_key and gitea_token must be available to Stenopos/toolchains." >&2
+          exit 1
+        fi
+        key=$(mktemp)
+        trap 'rm -f "$key"' EXIT
+        printf '%s\n' "$PUBLISHER_KEY" > "$key"
+        chmod 600 "$key"
+        expires="$(date -u -d '+7 days' +%Y-%m-%dT%H:%M:%SZ)"
+        for ch in main release; do
+          [ -f "$ch.toml" ] || continue
+          counter=$(( $(awk '$1=="counter"{print $3}' "$ch.toml") + 1 ))
+          sed -i "s/^counter = .*/counter = $counter/; s/^expires = .*/expires = \"$expires\"/" "$ch.toml"
+          ssh-keygen -q -Y sign -f "$key" -n stenopos-toolchain < "$ch.toml" > "$ch.toml.sig"
+          echo "re-signed $ch.toml: counter $counter, expires $expires"
+        done
+        STENOPOS_CACHE="$PWD/.ci/cache" .ci/tagma toolchain verify .
+        git add -- *.toml *.toml.sig
+        git -c user.name="Stenopos CI" -c user.email="ci@stenopos.invalid" commit -q -m "Re-signed, expires $expires [CI SKIP]"
+        git -c http.extraheader="Authorization: token $GITEA_TOKEN" push -q $${DRONE_GIT_HTTP_URL%/*}/toolchains.git HEAD:refs/heads/main
+    depends_on:
+      - tagma
+    when:
+      event:
+        - cron
+      branch:
+        - main
+
+  - name: publish
+    image: ${DRONE_GIT_HTTP_URL:8:18}/stenopos/ci:latest
+    environment:
+      GITHUB_TOKEN:
+        from_secret: github_token
+    commands:
+      - stenopos-publish Stenopos/toolchains
+    depends_on:
+      - verify
+      - resign
+    when:
+      event:
+        - push
+        - cron
+      branch:
+        - main

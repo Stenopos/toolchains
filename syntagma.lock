@@ -1,0 +1,3 @@
+# The Syntagma commit whose tagma CI builds and runs on these manifests
+# (Infra's `toolchains` pipeline): `tagma toolchain verify` checks them.
+commit 2fa57c621f2f118faba3e86538cf40615ece716b
