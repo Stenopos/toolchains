@@ -1,0 +1,32 @@
+channel = "main"
+counter = 1
+expires = "2027-01-02T01:59:10Z"
+version = "1.0.0-rc.9+main.20261226.a328563"
+commit = "a328563faebe1ff6a42e61f7eb45978c059c7b17"
+std = "5952155f0f3539c53df6b8c6e33894aff5ac2aef"
+date = "2026-12-26"
+url = "https://github.com/Stenopos/Syntagma/releases/download/main-builds/"
+
+[bundle.aarch64]
+file = "syntagma-1.0.0-rc.9-main.20261226.a328563-linux-aarch64.tar.gz"
+sha256 = "c033625b6936f7733b2bbb42b34ceaeb5aa54c6419f59c87e71e81bdb60571d0"
+
+[bundle.armv7]
+file = "syntagma-1.0.0-rc.9-main.20261226.a328563-linux-armv7.tar.gz"
+sha256 = "42b90eedd98457609caa200e6627e3b7469667a7b9110e53ead9c10e2b69069b"
+
+[bundle.ppc64le]
+file = "syntagma-1.0.0-rc.9-main.20261226.a328563-linux-ppc64le.tar.gz"
+sha256 = "f51b6ee271ca0f371818ee679730ca689c183753d85ae2ce9c334e0b528a8e64"
+
+[bundle.riscv64]
+file = "syntagma-1.0.0-rc.9-main.20261226.a328563-linux-riscv64.tar.gz"
+sha256 = "77b4377ad5f23e6c55e04977af6e2a41672c7844c39ba180b30ae04dca9ac46f"
+
+[bundle.s390x]
+file = "syntagma-1.0.0-rc.9-main.20261226.a328563-linux-s390x.tar.gz"
+sha256 = "45178390e3ba2aa8c9361d17f556a31660acc46fe08b6d6c06c029037ffeb30d"
+
+[bundle.x86_64]
+file = "syntagma-1.0.0-rc.9-main.20261226.a328563-linux-x86_64.tar.gz"
+sha256 = "ac290ab1b67a94d9ef7b259c3e57754f671f9386138952af59a5c1d98238647c"
