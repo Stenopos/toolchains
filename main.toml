@@ -1,6 +1,6 @@
 channel = "main"
-counter = 13
-expires = "2027-01-05T06:19:14Z"
+counter = 14
+expires = "2027-01-06T06:19:20Z"
 version = "1.0.0-rc.10+main.20261229.76526a1"
 commit = "76526a197124aed939005c3c418e8b0918df9934"
 std = "cb34d8469bc06a507fbcf29425042a64b557c42a"
