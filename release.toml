@@ -1,0 +1,32 @@
+channel = "release"
+counter = 1
+expires = "2027-01-07T02:15:52Z"
+version = "1.0.0-rc.10"
+commit = "76526a197124aed939005c3c418e8b0918df9934"
+std = "cb34d8469bc06a507fbcf29425042a64b557c42a"
+date = "2026-12-29"
+url = "https://github.com/Stenopos/Syntagma/releases/download/v1.0.0-rc.10/"
+
+[bundle.aarch64]
+file = "syntagma-1.0.0-rc.10-linux-aarch64.tar.gz"
+sha256 = "b9fc63f2d429972636d3a2569f8128624343b9eb23070ed75ccb550eebda25e3"
+
+[bundle.armv7]
+file = "syntagma-1.0.0-rc.10-linux-armv7.tar.gz"
+sha256 = "d111311e6a5a1672270e3211e314d7766055c44fc84e70f2cb876f70e3859012"
+
+[bundle.ppc64le]
+file = "syntagma-1.0.0-rc.10-linux-ppc64le.tar.gz"
+sha256 = "ddebc2062ecc741bb80ad5a8bc4e368259749e3097929859d5e17d0a9f384953"
+
+[bundle.riscv64]
+file = "syntagma-1.0.0-rc.10-linux-riscv64.tar.gz"
+sha256 = "eac642de1700ad926179793e4446ef73616aa910086f682a5e53939deaac33c2"
+
+[bundle.s390x]
+file = "syntagma-1.0.0-rc.10-linux-s390x.tar.gz"
+sha256 = "54dd82bdbec82e7629f0a01bb7e49f366b054e4ffc868141f2982bd0ac9a26ec"
+
+[bundle.x86_64]
+file = "syntagma-1.0.0-rc.10-linux-x86_64.tar.gz"
+sha256 = "9ffd0831a3005468e3502b89001cb46e76f09c53ecea65fb09896e06b10092ab"
