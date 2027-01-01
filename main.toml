@@ -1,33 +1,64 @@
 channel = "main"
-counter = 19
-expires = "2027-01-07T21:24:25Z"
+counter = 20
+expires = "2027-01-08T00:32:36Z"
+version = "1.0.0-rc.10+main.20261231.45c6ff1"
+commit = "45c6ff170bce67346002874224fbeb0b5a151cc3"
+std = "d9224b9e7d1d2b999665455e624902937df77331"
+date = "2026-12-31"
+url = "https://github.com/Stenopos/Syntagma/releases/download/main-builds/"
+
+[bundle.aarch64]
+file = "syntagma-1.0.0-rc.10-main.20261231.45c6ff1-linux-aarch64.tar.gz"
+sha256 = "7094e9d21228e7f2a57f2ce59dcb4eedeb4437f0850eef1b18932377cfd35370"
+
+[bundle.armv7]
+file = "syntagma-1.0.0-rc.10-main.20261231.45c6ff1-linux-armv7.tar.gz"
+sha256 = "6ee060fa7817aff3e1bda612925c7c3e74d8119afdd6230613111a4ba8ca3b71"
+
+[bundle.ppc64le]
+file = "syntagma-1.0.0-rc.10-main.20261231.45c6ff1-linux-ppc64le.tar.gz"
+sha256 = "d26df8e2f05bdcff79ac1fc3c16c0f3302be9a12d4b0e5ba7f55778c29a36dc2"
+
+[bundle.riscv64]
+file = "syntagma-1.0.0-rc.10-main.20261231.45c6ff1-linux-riscv64.tar.gz"
+sha256 = "613acef74722516cbe70fa60b9cb461488637b7e75827034181cd2412a342a8f"
+
+[bundle.s390x]
+file = "syntagma-1.0.0-rc.10-main.20261231.45c6ff1-linux-s390x.tar.gz"
+sha256 = "efa03d5c0cefdb354546c6a433dc610acdb9f3ad9e03d86052dadc59bf091c42"
+
+[bundle.x86_64]
+file = "syntagma-1.0.0-rc.10-main.20261231.45c6ff1-linux-x86_64.tar.gz"
+sha256 = "d9fa6b059f4359a8ac23271af81f64a67cbb27cf220127e216daf708f8432b36"
+
+[[history]]
 version = "1.0.0-rc.10+main.20261231.2868884"
 commit = "2868884bbe18c395c6704b5ca84e25e454a35869"
 std = "d9224b9e7d1d2b999665455e624902937df77331"
 date = "2026-12-31"
 url = "https://github.com/Stenopos/Syntagma/releases/download/main-builds/"
 
-[bundle.aarch64]
+[history.bundle.aarch64]
 file = "syntagma-1.0.0-rc.10-main.20261231.2868884-linux-aarch64.tar.gz"
 sha256 = "831e52b2642df1a7336a44102b75014c5a4b552f33c760350b2bfd21a3b63273"
 
-[bundle.armv7]
+[history.bundle.armv7]
 file = "syntagma-1.0.0-rc.10-main.20261231.2868884-linux-armv7.tar.gz"
 sha256 = "13408ad622ba3018b4e7d72361aaecef15196fd991a1126597f254ff1e1654c8"
 
-[bundle.ppc64le]
+[history.bundle.ppc64le]
 file = "syntagma-1.0.0-rc.10-main.20261231.2868884-linux-ppc64le.tar.gz"
 sha256 = "a3be26cbf0d6eeff267633cf57a726d93ed6cdea96e83a019fa822631f991b32"
 
-[bundle.riscv64]
+[history.bundle.riscv64]
 file = "syntagma-1.0.0-rc.10-main.20261231.2868884-linux-riscv64.tar.gz"
 sha256 = "fb649140ff6de0016884e505d3e944ccd97bf32f63c48cc17b81c9088cb9f4d4"
 
-[bundle.s390x]
+[history.bundle.s390x]
 file = "syntagma-1.0.0-rc.10-main.20261231.2868884-linux-s390x.tar.gz"
 sha256 = "0f21348d6780466214d4abe80d7ea64dbdd68ab9014533a169091790ffd8e997"
 
-[bundle.x86_64]
+[history.bundle.x86_64]
 file = "syntagma-1.0.0-rc.10-main.20261231.2868884-linux-x86_64.tar.gz"
 sha256 = "f481170603af71c60f267a29967d7a7c7cb28b658403b8fc52474123337a0b4a"
 
@@ -278,34 +309,3 @@ sha256 = "2d6b893040dc45d51797d6c9f92495ca2dcd69fec70ce06516978e00040096a9"
 [history.bundle.x86_64]
 file = "syntagma-1.0.0-rc.9-main.20261226.352eea5-linux-x86_64.tar.gz"
 sha256 = "069447112260df5e36d5533b73c09cb20c7d6a9952213638f11868a07240821b"
-
-[[history]]
-version = "1.0.0-rc.9+main.20261226.3581590"
-commit = "3581590a64814b5954e831bd44eda0ffb252a2b9"
-std = "5952155f0f3539c53df6b8c6e33894aff5ac2aef"
-date = "2026-12-26"
-url = "https://github.com/Stenopos/Syntagma/releases/download/main-builds/"
-
-[history.bundle.aarch64]
-file = "syntagma-1.0.0-rc.9-main.20261226.3581590-linux-aarch64.tar.gz"
-sha256 = "99139d1049619ea2ff4edd7e31866e80ea15d12102ef536ca06da667d09339fa"
-
-[history.bundle.armv7]
-file = "syntagma-1.0.0-rc.9-main.20261226.3581590-linux-armv7.tar.gz"
-sha256 = "3d68a7621750dab3f290f6bec62b331f4bc6ca002b5b0e60eacd49f980c620fb"
-
-[history.bundle.ppc64le]
-file = "syntagma-1.0.0-rc.9-main.20261226.3581590-linux-ppc64le.tar.gz"
-sha256 = "1a9216dc370c0a25d3d9d3aa0a321e10f03e0058935a41a3d59614cda1b5c458"
-
-[history.bundle.riscv64]
-file = "syntagma-1.0.0-rc.9-main.20261226.3581590-linux-riscv64.tar.gz"
-sha256 = "7b36846d8c4103b290c20e54afe57884e612a125da766bf426fa56d14f5c34d4"
-
-[history.bundle.s390x]
-file = "syntagma-1.0.0-rc.9-main.20261226.3581590-linux-s390x.tar.gz"
-sha256 = "f486638e6c70833c5ad7ab43df61cddc94176bbdc902a01699d9dcb235f79217"
-
-[history.bundle.x86_64]
-file = "syntagma-1.0.0-rc.9-main.20261226.3581590-linux-x86_64.tar.gz"
-sha256 = "64cd3809f57e102030f15bda66f5f19f2e08301dc0f9b18ff8c1001bc7ab3b60"
